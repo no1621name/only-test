@@ -1,0 +1,116 @@
+{
+    "app": {
+        "title": "Only"
+    },
+    "nav": {
+        "register": "Sign up",
+        "login": "Log in",
+        "profile": "Profile",
+        "logout": "Log out"
+    },
+    "home": {
+        "title": "Only — test assignment",
+        "heading": "This is a test assignment for Only",
+        "text": "Native PHP, PostgreSQL, nginx. Registration, login and profile, security-first.",
+        "cta_register": "Create an account",
+        "cta_login": "Log in",
+        "cta_profile": "Profile"
+    },
+    "footer": {
+        "contacts": "My contact details",
+        "contact_value": "Telegram: @george1621 Email: georges1621@gmail.com"
+    },
+    "register": {
+        "title": "Sign up",
+        "subtitle": "Create an account: name, phone, email and password.",
+        "submit": "Create account",
+        "have_account": "Already have an account?",
+        "login_link": "Log in"
+    },
+    "login": {
+        "title": "Log in",
+        "subtitle": "Sign in with your phone or email and password.",
+        "identifier_label": "Phone or email",
+        "identifier_hint": "Start with “+7” or “8” — the phone mask will kick in",
+        "submit": "Log in",
+        "no_account": "No account yet?",
+        "register_link": "Sign up"
+    },
+    "field": {
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "password": "Password",
+        "password_repeat": "Repeat password",
+        "old_password": "Current password",
+        "new_password": "New password",
+        "new_password_repeat": "Repeat new password"
+    },
+    "ph": {
+        "name": "Ivan Ivanov",
+        "phone": "+7 (999) 123-45-67",
+        "email": "you@example.com",
+        "password": "At least 8 characters, letters and digits",
+        "identifier": "Phone or email"
+    },
+    "strength": {
+        "weak": "weak",
+        "medium": "medium",
+        "strong": "strong"
+    },
+    "captcha": {
+        "hint": "Confirm you are not a robot"
+    },
+    "profile": {
+        "title": "Profile",
+        "greeting": "You are logged in as {name}",
+        "section_personal": "Personal details",
+        "section_password": "Change password",
+        "save": "Save",
+        "change": "Change password",
+        "logout": "Log out",
+        "back": "Back home"
+    },
+    "validation": {
+        "required": "This field is required",
+        "name": {
+            "length": "Name must be {min}–{max} characters long",
+            "chars": "Name may contain only letters, spaces and hyphens"
+        },
+        "phone": {
+            "format": "Enter a Russian phone number, e.g. +7 (999) 123-45-67"
+        },
+        "email": {
+            "format": "Enter a valid email address",
+            "length": "Email is too long, {max} characters max"
+        },
+        "password": {
+            "length": "Password must be {min}–{max} characters long",
+            "complexity": "Password must contain letters and digits",
+            "mismatch": "Passwords do not match"
+        }
+    },
+    "error": {
+        "email_taken": "This email is already registered",
+        "phone_taken": "This phone number is already registered",
+        "captcha": "Captcha failed, please try again",
+        "rate_limited": "Too many attempts. Try again in {seconds} sec.",
+        "credentials": "Wrong phone/email or password",
+        "csrf": "Your session expired, please try again"
+    },
+    "flash": {
+        "registered": "Account created. Welcome!",
+        "logged_in": "You are logged in",
+        "logged_out": "You are logged out",
+        "profile_saved": "Details updated",
+        "password_saved": "Password changed"
+    },
+    "page": {
+        "not_found": "Page not found",
+        "back_home": "Back to the home page"
+    },
+    "theme": {
+        "toggle_dark": "Dark theme",
+        "toggle_light": "Light theme"
+    }
+}

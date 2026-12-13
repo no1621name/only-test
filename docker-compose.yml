@@ -1,0 +1,49 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "${HTTP_PORT:-8000}:80"
+    volumes:
+      - ./public:/var/www/public:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    restart: unless-stopped
+
+  php:
+    build: ./docker/php
+    environment:
+      DB_HOST: ${DB_HOST:-postgres}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:-only}
+      DB_USER: ${DB_USER:-only}
+      DB_PASSWORD: ${DB_PASSWORD:-only}
+      APP_LANG_DEFAULT: ${APP_LANG_DEFAULT:-ru}
+      CAPTCHA_ENABLED: ${CAPTCHA_ENABLED:-1}
+      SMARTCAPTCHA_SITEKEY: ${SMARTCAPTCHA_SITEKEY:-}
+      SMARTCAPTCHA_SECRET: ${SMARTCAPTCHA_SECRET:-}
+    volumes:
+      - ./:/var/www
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-only}
+      POSTGRES_USER: ${DB_USER:-only}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-only} -d ${DB_NAME:-only}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:

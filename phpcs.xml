@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Only">
+    <description>PSR-12 for the Only test assignment.</description>
+
+    <rule ref="PSR12"/>
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="120"/>
+            <property name="absoluteLineLimit" value="0"/>
+        </properties>
+    </rule>
+
+    <file>src</file>
+    <file>tests</file>
+    <file>public/index.php</file>
+
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <exclude-pattern>vendor</exclude-pattern>
+</ruleset>

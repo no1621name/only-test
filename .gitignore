@@ -1,0 +1,17 @@
+# Local agent artifacts (spec, plans, state) — never published
+.omc/
+
+# Dependencies
+/vendor/
+
+# Environment
+.env
+
+# Test / tooling caches
+.phpunit.result.cache
+.phpunit.cache/
+phpstan/
+.phpcs-cache/
+
+# OS junk
+.DS_Store
